@@ -1,13 +1,13 @@
 ## Hardware
 
-- Arduino Nano
+- Arduino Nano Every
 - Rotary Encoder (Incremental with Push Button)
 - Si5351 Clock Module (I2C)
 - I2C LCD Display
 
 ## Wiring
 
-| Component | Pin | Arduino Nano Pin |
+| Component | Pin | Arduino Nano Every Pin |
 | :--- | :--- | :--- | 
 | **Rotary Encoder** | Pin A (CLK) | D2 |
 | | Pin B (DT) | D3 |
@@ -26,4 +26,9 @@
 
 ## Usage
 
-1.  To flash board with firmware, connect Nano board with USB cable and run INSTALL.sh script. It installs curl if not installed, installs arduino-cli if not installed, compiles main/main.ino and flashes it to connected Nano board
+1.  To flash board with firmware, connect the appropriate board with a USB cable and run the platform-specific script:
+    - **Linux**: `bash Code/INSTALL.sh`
+    - **macOS**: `bash Code/INSTALL_mac.sh`
+    - **Windows**: `powershell Code/INSTALL.ps1`
+
+    The script installs necessary dependencies (like `arduino-cli`), compiles `main/main.ino`, and flashes it to the connected Arduino Nano Every board.

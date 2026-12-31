@@ -49,28 +49,28 @@ else
     exit 1
 fi
 
-# 4. Ensure AVR core is installed
-echo "Checking/Installing Arduino AVR Boards core..."
+# 4. Ensure megaavr core is installed
+echo "Checking/Installing Arduino megaavr Boards core..."
 # We use || true to prevent the script from exiting if the core is already installed
-arduino-cli core install arduino:avr || echo "AVR core is already installed or installation failed."
+arduino-cli core install arduino:megaavr || echo "megaavr core is already installed or installation failed."
 
 # 5. Compile main.ino
 echo "Compiling main.ino..."
 # Using the main/ directory which contains main.ino and its libraries
-arduino-cli compile --fqbn arduino:avr:nano main/
+arduino-cli compile --fqbn arduino:megaavr:nona4809 main/
 
 # 6. Detect and Flash
-echo "Detecting Arduino Nano port..."
-# Find a port that contains "ttyUSB" or "ttyACM" which are common for Nano
+echo "Detecting Arduino Nano Every port..."
+# Find a port that contains "ttyUSB" or "ttyACM" which are common for Nano Every
 # and look for "Nano" in the board list.
 PORT=$(arduino-cli board list | grep -E "Nano|ttyUSB|ttyACM" | awk '{print $1}' | head -n 1)
 
 if [ -z "$PORT" ]; then
-  echo "Error: Could not automatically detect Arduino Nano. Please connect it and try again."
+  echo "Error: Could not automatically detect Arduino Nano Every. Please connect it and try again."
   exit 1
 fi
 
 echo "Found device on $PORT. Uploading..."
-arduino-cli upload -p "$PORT" --fqbn arduino:avr:nano main/
+arduino-cli upload -p "$PORT" --fqbn arduino:megaavr:nona4809 main/
 
-echo "Done! Successfully compiled and flashed main.ino to Arduino Nano."
+echo "Done! Successfully compiled and flashed main.ino to Arduino Nano Every."
