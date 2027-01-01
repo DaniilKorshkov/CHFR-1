@@ -1,6 +1,6 @@
 # Assets usage conventions
 
-Asset directory consists of procured parts, over which design development team does not have control over.
+Asset directory consists of procured parts, over which design the Development Team does not have control.
 
 Assets consist of SCAD files that are produced in-house using publically available documentation and in-house measurements; or distributed under libre licences in order to avoid copyright infringements. Files are named after the part number as in Bill of Materials. References to documentation used are provided in the end of the program as comments
 
